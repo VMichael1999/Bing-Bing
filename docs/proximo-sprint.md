@@ -127,6 +127,12 @@ Decidido:
 - **Devolución completa.** Ni quien organiza ni la plataforma se quedan con nada, porque
   la partida no se jugó.
 
+Aviso al jugador (hecho): si quien organiza cierra la sala, en Play sube un diálogo "La
+sala se cerró" **esté la persona donde esté dentro de la sala** (aunque tenga Mi billetera u
+otra pantalla encima). Con motivo: "Carmen cerró «X» antes de empezar. Motivo: …". **Sin
+motivo**: "… porque no se llegó al número de jugadores necesario". Si había pagado filas,
+dice cuántos créditos se le devolvieron.
+
 Por decidir:
 
 - Si pasa el plazo y hay jugadores, ¿qué opciones se le ofrecen a quien organiza?
@@ -154,6 +160,33 @@ Por decidir:
 
 Por definir con el negocio: el porcentaje de comisión, si se cobra al cerrar una sala
 sin jugar (decidido: no) y qué pasa con lo que sobra tras el premio.
+
+## Billetera con créditos de prueba: lo que ya está hecho
+
+- Cada cuenta (no los invitados) tiene una **billetera en el servidor** (`billeteras/{uid}`)
+  con **25 créditos de prueba** de bienvenida, sin valor en dinero y que no se retiran.
+  El saldo y los movimientos solo los modifica el servidor; el cliente los lee.
+- **Recargar** agrega 10, 20, 50 o 100 créditos al instante, sin cobro.
+- **Elegir filas:** cada persona puede elegir **las filas que quiera** mientras le alcance el
+  saldo; cada fila cuesta lo que fijó quien organiza. Quien organiza puede limitarlo a una
+  fila por persona ("Solo 1"). La reserva es **todo o nada** y se cobra en la misma
+  transacción: sin saldo no se reserva nada.
+- **Sin saldo:** las filas se ven pero no se pueden elegir, y se ofrece recargar. La
+  comprobación se repite en el servidor.
+- **Cerrar una sala devuelve todo** lo pagado, fila por fila, una sola vez (aparece como
+  "Devolución" en el historial).
+- Una sala **gratis** (sin precio) no toca la billetera.
+
+Pendiente de la billetera:
+
+- ~~Pagar el premio y lo de quien organiza~~ **Hecho en el servidor:** al terminar la partida
+  (`terminarPartida`), el premio va a la billetera de la fila ganadora; en un empate se
+  divide en partes iguales y el resto es de quien organiza. Lo que queda tras premio y
+  comisión también es de quien organiza. Sin ganadora, todo lo disponible queda con quien
+  organiza. Se paga una sola vez. Falta que las apps lo muestren (aviso "Ganaste N créditos").
+- Recargas con dinero real, solo tras validar lo legal.
+- Con el emulador, Play entra con una cuenta de prueba en vez de Google (no hay Google real
+  contra el emulador).
 
 ## Pendientes menores
 

@@ -28,6 +28,7 @@ Future<void> main() async {
       BingPlayApp(
         repositorio: RepositorioFirestore(),
         sesion: SesionJugadorFirebase(),
+        billetera: BilleteraFirestore(),
       ),
     );
   } catch (e) {
@@ -44,6 +45,7 @@ class BingPlayApp extends StatelessWidget {
     this.camaraEscaner,
     this.enlaces,
     this.sesion,
+    this.billetera,
   });
 
   /// Pantalla con la que arranca; por defecto, la del código de sala.
@@ -61,6 +63,9 @@ class BingPlayApp extends StatelessWidget {
   /// Quién juega (cuentas de Google); sin ella no se pide iniciar sesión.
   final SesionJugador? sesion;
 
+  /// Los créditos de prueba de quien juega; sin ella no hay billetera.
+  final RepositorioBilletera? billetera;
+
   @override
   Widget build(BuildContext context) {
     return BingTema(
@@ -77,6 +82,7 @@ class BingPlayApp extends StatelessWidget {
         builder:
             (context, child) => AlcanceSesion(
               sesion: sesion,
+              billetera: billetera,
               child: BingSistema(child: child!),
             ),
         home:
@@ -133,20 +139,21 @@ class _FlujoDemoState extends State<_FlujoDemo> {
               salaNombre: salaDemoNombre,
               cartillas: cartillasDemo,
               duenos: _sala.duenos,
-              seleccionInicial: 5,
+              seleccionInicial: const {5},
               alVolver: () => Navigator.of(context).pop(),
               alSeguir:
-                  (fila) => _ir(
+                  (filas) => _ir(
                     context,
                     (context) => ReservarPage(
                       salaNombre: salaDemoNombre,
                       organizador: salaDemoOrganizador,
-                      fila: fila,
-                      numeros: cartillasDemo[fila - 1],
+                      filas: [filas.first],
+                      cartillas: [cartillasDemo[filas.first - 1]],
                       nombreInicial: 'Lucía',
                       alVolver: () => Navigator.of(context).pop(),
                       alReservar: (nombre) {
                         final nombreFinal = nombre.isEmpty ? 'Lucía' : nombre;
+                        final fila = filas.first;
                         if (!_sala.reservar(fila - 1, nombreFinal)) return;
                         _ir(
                           context,
